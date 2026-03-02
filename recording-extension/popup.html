@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflow Recorder</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <span class="dot" id="statusDot"></span>
+        <span class="title">Workflow Recorder</span>
+      </div>
+      <span class="step-count" id="stepCount">0 steps</span>
+    </header>
+
+    <!-- Setup panel (shown when not recording) -->
+    <div id="setupPanel">
+
+      <label class="field-label" for="taskInput">Task Description</label>
+      <textarea
+        id="taskInput"
+        placeholder="Describe the workflow you are about to record…"
+        rows="3"
+      ></textarea>
+
+      <label class="field-label" for="domainSelect">Domain</label>
+      <select id="domainSelect">
+        <optgroup label="Browser">
+          <option value="information_services">Information Services</option>
+          <option value="public_services">Public Services</option>
+          <option value="education_research">Education &amp; Research</option>
+          <option value="finance_and_data">Finance &amp; Data</option>
+          <option value="commerce_and_marketplaces">Commerce &amp; Marketplaces</option>
+          <option value="web_apps_tools">Web Apps &amp; Tools</option>
+          <option value="browser_productivity_apps">Browser Productivity Apps</option>
+        </optgroup>
+        <optgroup label="Desktop">
+          <option value="desktop_dev_tools">Dev Tools</option>
+          <option value="desktop_creative_tools">Creative Tools</option>
+          <option value="desktop_cad_engineering">CAD / Engineering</option>
+          <option value="desktop_productivity_tools">Productivity Tools</option>
+          <option value="desktop_scientific_analytical_tools">Scientific / Analytical</option>
+          <option value="desktop_communication_tools">Communication Tools</option>
+          <option value="desktop_system_tools">System Tools</option>
+          <option value="desktop_consumer_apps">Consumer Apps</option>
+        </optgroup>
+      </select>
+
+      <label class="field-label" for="workflowTypeInput">Workflow Type <span class="optional">(optional)</span></label>
+      <input
+        id="workflowTypeInput"
+        type="text"
+        placeholder="e.g. search_and_navigate, form_fill…"
+      />
+
+      <label class="field-label" for="platformSelect">Platform</label>
+      <select id="platformSelect">
+        <option value="browser">Browser</option>
+        <option value="desktop">Desktop</option>
+      </select>
+
+      <button id="startBtn" class="btn btn-primary">
+        <span class="btn-icon">&#9654;</span> Start Recording
+      </button>
+    </div>
+
+    <!-- Recording panel (shown while recording) -->
+    <div id="recordingPanel" class="hidden">
+
+      <div class="recording-badge">
+        <span class="pulse"></span> Recording…
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Domain</span>
+        <span class="info-value" id="activeDomain">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Task</span>
+        <span class="info-value task-text" id="activeTask">—</span>
+      </div>
+
+      <!-- Step annotation -->
+      <label class="field-label mt" for="stepNote">Annotate current step <span class="optional">(optional)</span></label>
+      <div class="annotation-row">
+        <input id="stepNote" type="text" placeholder="What are you doing right now?" />
+        <button id="addNoteBtn" class="btn btn-sm">Add</button>
+      </div>
+
+      <div class="action-row">
+        <button id="stopBtn" class="btn btn-danger">
+          <span class="btn-icon">&#9646;&#9646;</span> Stop &amp; Export
+        </button>
+        <button id="discardBtn" class="btn btn-ghost">Discard</button>
+      </div>
+    </div>
+
+    <!-- Exporting overlay -->
+    <div id="exportingPanel" class="hidden">
+      <div class="spinner"></div>
+      <p>Packaging your recording…</p>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

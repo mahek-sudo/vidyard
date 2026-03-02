@@ -1,0 +1,236 @@
+/* ─── Reset & Base ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  background: #0f0f11;
+  color: #e2e2e8;
+  width: 340px;
+  min-height: 200px;
+}
+
+.container {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #3d3d45;
+  transition: background 0.3s;
+}
+
+.dot.active { background: #ef4444; box-shadow: 0 0 6px #ef4444aa; }
+
+.title {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  color: #f5f5f7;
+}
+
+.step-count {
+  font-size: 11px;
+  color: #888;
+  background: #1e1e24;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ─── Form Fields ────────────────────────────────────────────────────────── */
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.field-label.mt { margin-top: 8px; }
+
+.optional {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #555;
+}
+
+textarea, input[type="text"], select {
+  width: 100%;
+  background: #1a1a21;
+  border: 1px solid #2e2e3a;
+  border-radius: 6px;
+  color: #e2e2e8;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+  margin-bottom: 10px;
+}
+
+textarea:focus, input[type="text"]:focus, select:focus {
+  border-color: #5b5bf0;
+}
+
+textarea { resize: vertical; min-height: 60px; }
+
+select option, select optgroup { background: #1a1a21; }
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn-icon { font-size: 11px; }
+
+.btn-primary {
+  width: 100%;
+  background: #5b5bf0;
+  color: #fff;
+}
+.btn-primary:hover { opacity: 0.9; }
+
+.btn-danger {
+  flex: 1;
+  background: #ef4444;
+  color: #fff;
+}
+.btn-danger:hover { opacity: 0.9; }
+
+.btn-ghost {
+  background: #1e1e24;
+  color: #aaa;
+  border: 1px solid #2e2e3a;
+}
+.btn-ghost:hover { color: #fff; border-color: #555; }
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #2a2a35;
+  color: #e2e2e8;
+  border: 1px solid #3a3a48;
+  white-space: nowrap;
+}
+.btn-sm:hover { background: #35354a; }
+
+/* ─── Recording Panel ────────────────────────────────────────────────────── */
+.recording-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #ef4444;
+}
+
+.pulse {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.3); }
+}
+
+.info-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: #1a1a21;
+  border: 1px solid #2e2e3a;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 4px;
+}
+
+.info-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #666;
+  min-width: 44px;
+  padding-top: 1px;
+}
+
+.info-value {
+  font-size: 12px;
+  color: #c0c0cc;
+  word-break: break-word;
+}
+
+.task-text { font-style: italic; }
+
+.annotation-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.annotation-row input { margin-bottom: 0; }
+
+.action-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ─── Exporting Overlay ──────────────────────────────────────────────────── */
+#exportingPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0 8px;
+  color: #888;
+  font-size: 13px;
+}
+
+.spinner {
+  width: 28px; height: 28px;
+  border: 3px solid #2e2e3a;
+  border-top-color: #5b5bf0;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Utility ────────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
